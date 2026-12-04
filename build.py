@@ -653,7 +653,7 @@ def build_guides_hub():
     items = ''.join(f'<a class="card card-link card-img" href="/conseils/{k}">{pic(g.get("img", "arboriste_grimpeur-2"), g.get("img_alt", ""), card=True)}<div class="card-body"><span class="card-tag">{esc(g.get("categorie", "Conseils"))}</span><h3>{esc(g["titre_court"])}</h3><p>{esc(g["lead"][:160])}…</p></div></a>' for k, g in GUIDES.items())
     p += f'<section class="section"><div class="wrap"><div class="services-grid" style="margin-top:0">{items}</div></div></section>\n'
     p += cta('arboriste_grimpeur-3', 'Un doute sur un arbre ?', 'Visite et devis gratuits, sans engagement.')
-    write(slug, head(slug, 'Conseils d\'arboriste : taille, abattage, plantation | Arboritaille', 'Les conseils d\'un arboriste-grimpeur : quand tailler, faut-il une autorisation pour abattre, combien ça coûte, comment reconnaître un arbre dangereux, quel arbre planter.', ld=jsonld({'@type': 'CollectionPage', 'name': 'Conseils – Arboritaille', 'url': url(slug)}, breadcrumb_ld(trail))) + header(slug) + p + footer())
+    write(slug, head(slug, 'Conseils d\'arboriste : taille, abattage, plantation | Arboritaille', 'Les conseils d\'un arboriste-grimpeur : quand tailler, faut-il une autorisation pour abattre, comment reconnaître un arbre dangereux, quel arbre planter.', ld=jsonld({'@type': 'CollectionPage', 'name': 'Conseils – Arboritaille', 'url': url(slug)}, breadcrumb_ld(trail))) + header(slug) + p + footer())
     register(slug, '0.7')
 
 def build_sitemap_page():
