@@ -107,6 +107,25 @@ def load_json_dir(d):
     return out
 COMMUNE_CONTENT = load_json_dir('content/communes')
 VILLE_CONTENT = load_json_dir('content/villes')
+
+GRANDES_VILLES = ['arboriste-delemont', 'arboriste-porrentruy', 'arboriste-moutier', 'arboriste-bienne', 'arboriste-neuchatel', 'arboriste-la-chaux-de-fonds', 'arboriste-le-locle']
+
+def villes_par_commune():
+    """{slug commune: {'elagage': slug, 'abattage': slug}} pour les pages service × ville."""
+    out = {}
+    for k, v in VILLE_CONTENT.items():
+        out.setdefault(v['commune'], {})['elagage' if v['service'] == 'elagage-taille-arbres' else 'abattage'] = k
+    return out
+
+def ville_chips(communes):
+    """Puces « Élagage à X · Abattage à X » pour une liste de slugs de communes."""
+    vp = villes_par_commune(); li = ''
+    for cs in communes:
+        if cs not in vp: continue
+        nom = BY_SLUG[cs]['nom']
+        if 'elagage' in vp[cs]: li += f'<li><a href="{href(vp[cs]["elagage"])}">Élagage à {esc(nom)}</a></li>'
+        if 'abattage' in vp[cs]: li += f'<li><a href="{href(vp[cs]["abattage"])}">Abattage d\'arbre à {esc(nom)}</a></li>'
+    return li
 GUIDES = load_json_dir('content/guides')
 CANTONS = json.load(open('content/cantons.json', encoding='utf-8')) if os.path.exists('content/cantons.json') else {}
 
@@ -202,6 +221,8 @@ def header(current=''):
 def footer():
     serv = ''.join(f'<li><a href="{href(s["slug"])}">{esc(s["nav"])}</a></li>' for s in SERVICES)
     zones = ''.join(f'<li><a href="{href(CANTON_SLUG[c])}">{esc(CANTON_NAME[c])}</a></li>' for c in CANTONS_ACTIFS)
+    vp = villes_par_commune()
+    villes_f = ''.join(f'<li><a href="{href(vp[c]["elagage"])}">{esc(BY_SLUG[c]["nom"])}</a></li>' for c in GRANDES_VILLES if 'elagage' in vp.get(c, {}))
     guides = ''.join(f'<li><a href="/conseils/{g}">{esc(GUIDES[g]["titre_court"])}</a></li>' for g in list(GUIDES)[:6])
     return f'''
 </main>
@@ -214,7 +235,7 @@ def footer():
         <p style="margin-top:.8rem">Devis et visite gratuits, réponse sous 48 h ouvrées. Nous répondons aussi en allemand par écrit.</p>
       </div>
       <div><h4>Services</h4><ul>{serv}<li><a href="/collectivites-entreprises">Collectivités et entreprises</a></li></ul></div>
-      <div><h4>Zone d'intervention</h4><ul><li><a href="/zone-intervention">Toutes les communes</a></li>{zones}</ul></div>
+      <div><h4>Zone d'intervention</h4><ul><li><a href="/zone-intervention">Toutes les communes</a></li>{zones}</ul><h4 style="margin-top:1.2rem">Élagage par ville</h4><ul>{villes_f}</ul></div>
       <div><h4>Conseils</h4><ul><li><a href="/conseils">Tous les conseils</a></li>{guides}</ul></div>
     </div>
     <div class="footer-bottom">
@@ -402,6 +423,7 @@ def zone_block(h2='Jura, Neuchâtel, Bienne et canton de Berne', lead='Nous nous
     return f'''<section class="section zone" id="zone"><div class="wrap">
   <div class="center"><span class="eyebrow">Zone d'intervention</span><h2>{h2}</h2><p class="lead">{lead}</p></div>
   <div class="zone-grid">{cols}</div>
+  <div style="margin-top:2rem"><h3 class="center" style="font-size:1.05rem;margin-bottom:.8rem">Élagage et abattage dans les grandes villes</h3><ul class="chips" style="justify-content:center">{ville_chips(GRANDES_VILLES)}</ul></div>
   <p class="center" style="margin-top:1.5rem"><a class="btn btn-outline" href="/zone-intervention">Voir toute la zone d'intervention</a></p>
 </div></section>
 '''
@@ -546,6 +568,8 @@ def build_canton(c):
     if K.get('reglement'):
         p += f'<section class="section-sm"><div class="narrow"><div class="notice"><strong>Autorisation d\'abattage et d\'élagage : {esc(CANTON_NAME[c])}.</strong> {K["reglement"]}</div></div></section>\n'
     p += services_tiles()
+    vc = ville_chips([x for x in GRANDES_VILLES if BY_SLUG[x]['canton'] == c])
+    if vc: p += f'<section class="section-sm"><div class="wrap center"><span class="eyebrow">Grandes villes</span><h2>Élagage et abattage dans les villes du {esc(CANTON_SHORT[c])}</h2><ul class="chips" style="justify-content:center;margin-top:1rem">{vc}</ul></div></section>\n'
     by_d = {}
     for x in cs: by_d.setdefault(x.get('district') or '', []).append(x)
     cols = ''.join(f'<div class="zone-col"><h3>{I["PIN"]}{esc(d or CANTON_SHORT[c])}</h3><ul>' + ''.join(f'<li>{commune_link(x)}</li>' for x in xs) + '</ul></div>' for d, xs in sorted(by_d.items()))
@@ -572,6 +596,8 @@ def build_commune(c):
   <div class="local-grid">{ctx}</div>
 </div></section>
 '''
+    vc = ville_chips([slug])
+    if vc: p += f'<section class="section-sm"><div class="wrap center"><span class="eyebrow">À {esc(c["nom"])}</span><h2>Élagage ou abattage à {esc(c["nom"])} ?</h2><p class="lead">Nos pages dédiées détaillent la méthode, les règles et les questions fréquentes pour chaque intervention.</p><ul class="chips" style="justify-content:center;margin-top:1rem">{vc}</ul></div></section>\n'
     items = [(s['icon'], s.get('tag', ''), s['nav'], (X.get('services', {}) or {}).get(s['slug'], s['teaser']), s['slug']) for s in SERVICES]
     p += cards('Nos services à ' + esc(c['nom']), X.get('services_h2', f'Taille, abattage, plantation : nos interventions à {c["nom"]}'), X.get('services_lead', 'Chaque arbre est évalué sur place avant toute intervention. Devis écrit et gratuit.'), items, cols=3)
     p += process(X.get('process_h2', 'Quatre étapes, du premier contact au terrain propre'), C.HOME['process'])
@@ -602,6 +628,8 @@ def build_ville_service(slug, X):
     p += approach(*s['approach'])
     p += process(s['process_h2'], s['process'])
     p += f'<section class="section-sm zone"><div class="wrap"><span class="eyebrow">Voir aussi</span><h2>Nos autres interventions à {esc(c["nom"])}</h2><ul class="chips"><li><a href="{href(c["slug"])}">Arboriste-grimpeur à {esc(c["nom"])}</a></li>' + ''.join(f'<li><a href="{href(k)}">{esc(v["h1_plain"])}</a></li>' for k, v in VILLE_CONTENT.items() if v['commune'] == c['slug'] and k != slug) + f'<li><a href="{href(CANTON_SLUG[c["canton"]])}">{esc(CANTON_NAME[c["canton"]])}</a></li></ul></div></section>\n'
+    autres = ''.join(f'<li><a href="{href(k)}">{esc(BY_SLUG[v["commune"]]["nom"])}</a></li>' for g in GRANDES_VILLES for k, v in VILLE_CONTENT.items() if v['commune'] == g and v['service'] == X['service'] and k != slug)
+    p += f'<section class="section-sm"><div class="wrap"><span class="eyebrow">{esc(s["nav"])}</span><h2>{"Élagage" if X["service"] == "elagage-taille-arbres" else "Abattage"} dans les autres villes</h2><ul class="chips">{autres}<li><a href="{href(s["slug"])}">{esc(s["nav"])} : la méthode →</a></li></ul></div></section>\n'
     p += faq([(q['q'], q['a']) for q in X['faq']], h2=X.get('faq_h2', f'Questions fréquentes à {c["nom"]}'))
     p += cta(X.get('cta_img', s['cta_img']), X.get('cta_h2', s['cta_h2']), X.get('cta_lead', s['cta_lead']))
     ld = jsonld({'@type': 'Service', 'name': X['h1_plain'], 'serviceType': s['service_type'], 'provider': {'@id': BUSINESS_ID}, 'areaServed': {'@type': 'City', 'name': c['nom']}, 'url': url(slug), 'description': X['desc']}, breadcrumb_ld(trail), faq_ld([(q['q'], q['a']) for q in X['faq']]))
