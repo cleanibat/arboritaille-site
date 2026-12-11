@@ -58,13 +58,6 @@
    ]
   },
   {
-   "h2": "Bâle-Ville et Bâle-Campagne",
-   "p": [
-    "À Bâle-Ville, tout arbre dépassant 50 cm de circonférence dans les zones de protection, ou 90 cm ailleurs, mesuré à 1 m du sol, ne peut être abattu ni étêté sévèrement sans autorisation de la Stadtgärtnerei (Baumschutzgesetz, SG 789.700).",
-    "À Bâle-Campagne, bosquets et végétation riveraine sont protégés par la loi cantonale (NLG, SGS 790, § 13). La protection des arbres isolés dépend de chaque commune."
-   ]
-  },
-  {
    "h2": "La démarche, étape par étape",
    "ol": [
     "<strong>Situer l'arbre.</strong> Forêt, zone à bâtir ou hors zone à bâtir : la commune vous renseigne.",
@@ -168,18 +161,6 @@
   {
    "titre": "Saint-Imier : règlement de l'affectation du sol et de construction (2013), art. 72 et 73",
    "url": "https://www.saint-imier.ch/wp-content/uploads/2024/03/st-imier_-reglements-communaux-7_28.pdf"
-  },
-  {
-   "titre": "Canton de Bâle-Ville : Baumschutzgesetz (SG 789.700)",
-   "url": "https://bs.lexwork.naz.ch/de/dta/789.700.pdf"
-  },
-  {
-   "titre": "Canton de Bâle-Ville : « Bäume auf privatem Grund »",
-   "url": "https://www.bs.ch/themen/umwelt-und-bauen/balkon-und-garten/baeume-auf-privatem-grund"
-  },
-  {
-   "titre": "Canton de Bâle-Campagne : Gesetz über den Natur- und Landschaftsschutz (NLG, SGS 790), § 13",
-   "url": "https://bl.clex.ch/api/de/versions/3999/pdf_file_with_annexes"
   }
  ]
 }

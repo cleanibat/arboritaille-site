@@ -508,10 +508,10 @@ ABOUT = dict(
     lead="La passion d'un métier, le respect du vivant, la sagesse des arbres.",
     img='arboriste_grimpeur-19', img_alt="Robin Humbert, arboriste-grimpeur, en intervention dans un arbre",
     body="""<h2>Une entreprise d'arboriste-grimpeur installée à Courgenay</h2>
-<p>Arboritaille est l'entreprise individuelle de Robin Humbert, arboriste-grimpeur. Elle est inscrite au registre du commerce du canton du Jura depuis juin 2024, avec pour but la gestion du patrimoine arboré.</p>
+<p>Arboritaille est l'entreprise individuelle de Robin Humbert, arboriste-grimpeur. Elle est inscrite au registre du commerce du canton du Jura (CHE-424.403.827), avec pour but la gestion du patrimoine arboré.</p>
 <p>Depuis Courgenay, en Ajoie, nous intervenons dans le canton du Jura, à Neuchâtel, à Bienne et dans le canton de Berne.</p>
 <h2>Le métier</h2>
-<p>L'arboriste-grimpeur accède à la couronne de l'arbre à la corde, sans l'abîmer, pour tailler, démonter, hauban ou observer. Quand la grimpe ne suffit pas, nacelle, grue ou autres machines prennent le relais.</p>
+<p>L'arboriste-grimpeur accède à la couronne de l'arbre à la corde, sans l'abîmer, pour tailler, démonter, haubaner ou observer. Quand la grimpe ne suffit pas, nacelle, grue ou autres machines prennent le relais.</p>
 <p>Notre travail commence toujours par une lecture de l'arbre : essence, vigueur, défauts, environnement. Puis nous choisissons l'intervention qui répond à votre besoin en respectant la physiologie de l'arbre.</p>
 <h2>La taille raisonnée</h2>
 <p>Un arbre ne cicatrise pas : il compartimente ses blessures. Chaque coupe a un effet durable. C'est pourquoi nous privilégions des coupes de petit diamètre, au bon endroit, et refusons l'étêtage.</p>
