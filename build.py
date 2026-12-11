@@ -139,18 +139,19 @@ GTM_HEAD = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dat
 GTM_BODY = (f'<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->') if GTM_ID else ''
 
 BUSINESS_ID = SITE + '#entreprise'
+PERSON_ID = SITE + '#robin'
+PROVIDER = {'@type': 'HomeAndConstructionBusiness', '@id': BUSINESS_ID, 'name': BRAND, 'url': SITE}
 def business_jsonld():
     return {
-        '@type': ['LocalBusiness', 'ProfessionalService'], '@id': BUSINESS_ID, 'name': BRAND,
+        '@type': 'HomeAndConstructionBusiness', '@id': BUSINESS_ID, 'name': BRAND,
         'alternateName': 'Arboritaille – Robin Humbert, arboriste-grimpeur',
         'description': 'Arboriste-grimpeur : taille et entretien des arbres, élagage, abattage et démontage, rognage de souche, plantation, haubanage et diagnostic, pour les particuliers, entreprises et collectivités du Jura, de Neuchâtel, de Bienne et du canton de Berne.',
         'url': SITE, 'telephone': PHONE_INTL, 'email': EMAIL, 'image': SITE + 'img/arboriste_grimpeur-19.jpg', 'logo': SITE + 'img/logo-entreprise-icon-sans-fond.svg',
-        'founder': {'@type': 'Person', 'name': 'Robin Humbert', 'jobTitle': 'Arboriste-grimpeur'},
+        'founder': {'@type': 'Person', '@id': PERSON_ID, 'name': 'Robin Humbert', 'jobTitle': 'Arboriste-grimpeur', 'url': SITE + 'a-propos'},
         'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS['street'], 'postalCode': ADDRESS['zip'], 'addressLocality': ADDRESS['city'], 'addressRegion': ADDRESS['canton'], 'addressCountry': ADDRESS['country']},
         'geo': {'@type': 'GeoCoordinates', 'latitude': 47.4044, 'longitude': 7.1272},
-        'areaServed': [{'@type': 'AdministrativeArea', 'name': n} for n in ['Canton du Jura', 'Canton de Neuchâtel', 'Bienne', 'Canton de Berne']],
-        'knowsLanguage': ['fr', 'de'], 'currenciesAccepted': 'CHF', 'priceRange': 'Devis gratuit',
-        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '08:00', 'closes': '18:00'}],
+        'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Canton du Jura'}, {'@type': 'AdministrativeArea', 'name': 'Canton de Neuchâtel'}, {'@type': 'City', 'name': 'Bienne'}, {'@type': 'AdministrativeArea', 'name': 'Canton de Berne'}],
+        'knowsLanguage': ['fr', 'de'], 'currenciesAccepted': 'CHF',
         'hasMap': C.GBP_URL,
         'sameAs': C.SAME_AS,
     }
@@ -278,7 +279,7 @@ def form(page_name, title='Recevez votre devis gratuit', sub='Décrivez-nous vot
         <input type="hidden" name="lp" value="{esc(page_name)}">
         <input type="hidden" name="Source" value="Site arboritaille.ch – {esc(page_name)}">
         <input type="hidden" name="Origine" value="Site">
-        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+        <div aria-hidden="true"><input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off"></div>
         <div class="field-row">
           <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="Nom" type="text" required autocomplete="name" placeholder="Céline Lovis"></div>
           <div class="field"><label for="tel">Téléphone</label><input id="tel" name="Téléphone" type="tel" required autocomplete="tel" placeholder="078 000 00 00"></div>
@@ -447,7 +448,7 @@ def build_home():
     p += C.guides_teaser(GUIDES) if GUIDES else ''
     p += faq(H['faq'])
     p += cta('entretien_platanes_porrentruy', 'Un doute sur un arbre ? Demandez l\'avis d\'un professionnel.', 'Visite et devis gratuits, sans engagement. Nous vous répondons sous 48 h ouvrées.')
-    ld = jsonld(business_jsonld(), {'@type': 'WebSite', 'name': BRAND, 'url': SITE, 'publisher': {'@id': BUSINESS_ID}}, faq_ld(H['faq']))
+    ld = jsonld(business_jsonld(), {'@type': 'WebSite', '@id': SITE + '#website', 'name': BRAND, 'url': SITE, 'inLanguage': 'fr-CH', 'publisher': {'@id': BUSINESS_ID}}, faq_ld(H['faq']))
     write('index', head('index', H['title'], H['desc'], ld=ld, preload='arboriste_grimpeur-19') + header('index') + p + footer())
     register('index', '1.0')
 
@@ -465,7 +466,7 @@ def build_service(s):
     p += zone_block()
     p += faq(s['faq'])
     p += cta(s['cta_img'], s['cta_h2'], s['cta_lead'])
-    ld = jsonld({'@type': 'Service', 'name': s['nav'], 'serviceType': s['service_type'], 'provider': {'@id': BUSINESS_ID}, 'areaServed': business_jsonld()['areaServed'], 'url': url(slug), 'description': s['desc']}, breadcrumb_ld(trail[:1] + trail[2:]), faq_ld(s['faq']))
+    ld = jsonld({'@type': 'Service', 'name': s['nav'], 'serviceType': s['service_type'], 'provider': PROVIDER, 'areaServed': business_jsonld()['areaServed'], 'url': url(slug), 'description': s['desc']}, breadcrumb_ld(trail[:1] + trail[2:]), faq_ld(s['faq']))
     write(slug, head(slug, s['title'], s['desc'], og_img=s['hero_img'], ld=ld, preload=s['hero_img']) + header(slug) + p + footer())
     register(slug, '0.9')
 
@@ -479,7 +480,7 @@ def build_b2b():
     p += zone_block()
     p += faq(B['faq'])
     p += cta('abattage_arbre_porrentruy-6', B['cta_h2'], B['cta_lead'])
-    ld = jsonld({'@type': 'Service', 'name': 'Entretien arboricole pour collectivités, gérances et entreprises', 'provider': {'@id': BUSINESS_ID}, 'url': url(slug)}, breadcrumb_ld(trail), faq_ld(B['faq']))
+    ld = jsonld({'@type': 'Service', 'name': 'Entretien arboricole pour collectivités, gérances et entreprises', 'provider': PROVIDER, 'url': url(slug)}, breadcrumb_ld(trail), faq_ld(B['faq']))
     write(slug, head(slug, B['title'], B['desc'], og_img=B['hero_img'], ld=ld, preload=B['hero_img']) + header(slug) + p + footer())
     register(slug, '0.8')
 
@@ -491,7 +492,7 @@ def build_about():
     p += why(*A['values'])
     p += gallery('Quelques interventions', C.HOME['gallery'])
     p += cta('arboriste_grimpeur-2', 'Parlons de vos arbres', 'Une visite sur place pour comprendre votre situation, puis un devis écrit. Sans engagement.')
-    ld = jsonld({'@type': 'AboutPage', 'name': A['title'], 'url': url(slug), 'about': {'@id': BUSINESS_ID}}, {'@type': 'Person', '@id': SITE + '#robin', 'name': 'Robin Humbert', 'jobTitle': 'Arboriste-grimpeur', 'worksFor': {'@id': BUSINESS_ID}, 'url': url(slug)}, breadcrumb_ld(trail))
+    ld = jsonld({'@type': 'AboutPage', 'name': A['title'], 'url': url(slug), 'about': PROVIDER}, {'@type': 'Person', '@id': SITE + '#robin', 'name': 'Robin Humbert', 'jobTitle': 'Arboriste-grimpeur', 'worksFor': PROVIDER, 'url': url(slug)}, breadcrumb_ld(trail))
     write(slug, head(slug, A['title'], A['desc'], og_img=A['img'], ld=ld) + header(slug) + p + footer())
     register(slug, '0.7')
 
@@ -512,7 +513,7 @@ def build_contact():
 </div></section>
 '''
     p += zone_block()
-    ld = jsonld({'@type': 'ContactPage', 'name': 'Contact et devis gratuit – Arboritaille', 'url': url(slug), 'about': {'@id': BUSINESS_ID}}, breadcrumb_ld(trail))
+    ld = jsonld({'@type': 'ContactPage', 'name': 'Contact et devis gratuit – Arboritaille', 'url': url(slug), 'about': PROVIDER}, breadcrumb_ld(trail))
     write(slug, head(slug, 'Contact et devis gratuit – Arboriste-grimpeur | Arboritaille', 'Arboritaille, arboriste-grimpeur à Courgenay : devis gratuit pour la taille, l\'abattage ou la plantation d\'arbres. Jura, Neuchâtel, Bienne et canton de Berne.', ld=ld) + header(slug) + p + footer())
     register(slug, '0.8')
 
@@ -549,7 +550,7 @@ def build_zone_hub():
         intro = CANTONS.get(c, {}).get('resume', '')
         p += f'<section class="section-sm"><div class="wrap"><h2><a href="{href(CANTON_SLUG[c])}" style="text-decoration:none;color:var(--green-900)">{esc(CANTON_NAME[c])}</a></h2><p class="lead">{intro}</p><div class="zone-grid">{cols}</div></div></section>\n'
     p += cta('arboriste_grimpeur-3', 'Votre commune n\'apparaît pas ?', 'Appelez-nous : nous nous déplaçons volontiers un peu plus loin pour une visite, selon le chantier.')
-    ld = jsonld({'@type': 'CollectionPage', 'name': 'Zone d\'intervention – Arboritaille', 'url': url(slug), 'about': {'@id': BUSINESS_ID}}, breadcrumb_ld(trail))
+    ld = jsonld({'@type': 'CollectionPage', 'name': 'Zone d\'intervention – Arboritaille', 'url': url(slug), 'about': PROVIDER}, breadcrumb_ld(trail))
     write(slug, head(slug, 'Zone d\'intervention – Communes et cantons | Arboritaille', 'Toutes les communes où Arboritaille intervient pour la taille, l\'abattage et la plantation d\'arbres : canton du Jura, Neuchâtel, Bienne et canton de Berne.', ld=ld) + header(slug) + p + footer())
     register(slug, '0.8')
 
@@ -576,7 +577,7 @@ def build_canton(c):
     p += f'<section class="section zone"><div class="wrap"><div class="center"><span class="eyebrow">Communes</span><h2>Nos interventions dans le {esc(CANTON_SHORT[c])}, commune par commune</h2><p class="lead">{K.get("communes_lead", "Chaque page décrit les arbres, les contraintes et les règles propres à la commune.")}</p></div><div class="zone-grid">{cols}</div></div></section>\n'
     if K.get('faq'): p += faq([(q['q'], q['a']) for q in K['faq']])
     p += cta(K.get('cta_img', 'reduction_tilleul_porrentruy'), K.get('cta_h2', 'Un arbre à tailler ou à abattre ?'), K.get('cta_lead', 'Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.'))
-    ld = [{'@type': 'Service', 'name': f'Arboriste-grimpeur – {CANTON_NAME[c]}', 'provider': {'@id': BUSINESS_ID}, 'areaServed': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[c]}, 'url': url(slug)}, breadcrumb_ld(trail)]
+    ld = [{'@type': 'Service', 'name': f'Arboriste-grimpeur – {CANTON_NAME[c]}', 'provider': PROVIDER, 'areaServed': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[c]}, 'url': url(slug)}, breadcrumb_ld(trail)]
     if K.get('faq'): ld.append(faq_ld([(q['q'], q['a']) for q in K['faq']]))
     write(slug, head(slug, K['title'], K['desc'], og_img=K.get('hero_img', 'arboriste_grimpeur-3'), ld=jsonld(*ld), preload=K.get('hero_img', 'arboriste_grimpeur-3')) + header('zone-intervention') + p + footer())
     register(slug, '0.8')
@@ -610,7 +611,7 @@ def build_commune(c):
     p += f'<section class="section-sm zone"><div class="wrap"><span class="eyebrow">Autour de {esc(c["nom"])}</span><h2>Nous intervenons aussi dans les communes voisines</h2><ul class="chips">{chips}<li><a href="{href(CANTON_SLUG[canton])}">Tout le {esc(CANTON_SHORT[canton])} →</a></li></ul></div></section>\n'
     p += faq([(q['q'], q['a']) for q in X['faq']], h2=X.get('faq_h2', f'Questions fréquentes à {c["nom"]}'))
     p += cta(X.get('cta_img', 'entretien_platanes_porrentruy'), X.get('cta_h2', f'Un arbre à {c["nom"]} ? Demandez l\'avis d\'un professionnel.'), X.get('cta_lead', 'Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.'))
-    ld = jsonld({'@type': 'Service', 'name': f'Arboriste-grimpeur à {c["nom"]}', 'serviceType': 'Taille, élagage, abattage et plantation d\'arbres', 'provider': {'@id': BUSINESS_ID}, 'areaServed': {'@type': 'City', 'name': c['nom'], 'containedInPlace': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[canton]}}, 'url': url(slug), 'description': X['desc']}, breadcrumb_ld(trail), faq_ld([(q['q'], q['a']) for q in X['faq']]))
+    ld = jsonld({'@type': 'Service', 'name': f'Arboriste-grimpeur à {c["nom"]}', 'serviceType': 'Taille, élagage, abattage et plantation d\'arbres', 'provider': PROVIDER, 'areaServed': {'@type': 'City', 'name': c['nom'], 'containedInPlace': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[canton]}}, 'url': url(slug), 'description': X['desc']}, breadcrumb_ld(trail), faq_ld([(q['q'], q['a']) for q in X['faq']]))
     write(slug, head(slug, X['title'], X['desc'], og_img=X.get('hero_img', 'arboriste_grimpeur-19'), ld=ld, preload=X.get('hero_img', 'arboriste_grimpeur-19')) + header('zone-intervention') + p + footer())
     register(slug, '0.7')
     return True
@@ -632,7 +633,7 @@ def build_ville_service(slug, X):
     p += f'<section class="section-sm"><div class="wrap"><span class="eyebrow">{esc(s["nav"])}</span><h2>{"Élagage" if X["service"] == "elagage-taille-arbres" else "Abattage"} dans les autres villes</h2><ul class="chips">{autres}<li><a href="{href(s["slug"])}">{esc(s["nav"])} : la méthode →</a></li></ul></div></section>\n'
     p += faq([(q['q'], q['a']) for q in X['faq']], h2=X.get('faq_h2', f'Questions fréquentes à {c["nom"]}'))
     p += cta(X.get('cta_img', s['cta_img']), X.get('cta_h2', s['cta_h2']), X.get('cta_lead', s['cta_lead']))
-    ld = jsonld({'@type': 'Service', 'name': X['h1_plain'], 'serviceType': s['service_type'], 'provider': {'@id': BUSINESS_ID}, 'areaServed': {'@type': 'City', 'name': c['nom']}, 'url': url(slug), 'description': X['desc']}, breadcrumb_ld(trail), faq_ld([(q['q'], q['a']) for q in X['faq']]))
+    ld = jsonld({'@type': 'Service', 'name': X['h1_plain'], 'serviceType': s['service_type'], 'provider': PROVIDER, 'areaServed': {'@type': 'City', 'name': c['nom'], 'containedInPlace': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[c['canton']]}}, 'url': url(slug), 'description': X['desc']}, breadcrumb_ld(trail), faq_ld([(q['q'], q['a']) for q in X['faq']]))
     write(slug, head(slug, X['title'], X['desc'], og_img=X.get('hero_img', s['hero_img']), ld=ld, preload=X.get('hero_img', s['hero_img'])) + header(s['slug']) + p + footer())
     register(slug, '0.8')
 
@@ -670,7 +671,7 @@ def build_guide(slug, G):
     rel = [k for k in GUIDES if k != slug][:3]
     p += f'<section class="section-sm sand"><div class="wrap"><span class="eyebrow">À lire aussi</span><h2>D\'autres conseils</h2><div class="services-grid" style="margin-top:1.5rem">' + ''.join(f'<a class="card card-link" href="/conseils/{k}"><h3>{esc(GUIDES[k]["titre_court"])}</h3><p>{esc(GUIDES[k]["lead"][:140])}…</p></a>' for k in rel) + '</div></div></section>\n'
     p += cta(G.get('cta_img', 'arboriste_grimpeur-2'), 'Une question sur votre arbre ?', 'Visite et devis gratuits. Nous vous conseillons au cas par cas, sans engagement.')
-    ld = [{'@type': 'Article', 'headline': G['h1_plain'] if G.get('h1_plain') else re.sub(r'<[^>]+>', '', G['h1']), 'description': G['desc'], 'datePublished': G.get('date', TODAY), 'dateModified': G.get('date', TODAY), 'author': {'@type': 'Person', 'name': 'Robin Humbert', 'url': SITE + 'a-propos'}, 'publisher': {'@id': BUSINESS_ID}, 'image': SITE + 'img/' + G.get('img', 'arboriste_grimpeur-2') + '.jpg', 'mainEntityOfPage': url('conseils/' + slug), 'inLanguage': 'fr-CH'}, breadcrumb_ld(trail)]
+    ld = [{'@type': 'Article', 'headline': G['h1_plain'] if G.get('h1_plain') else re.sub(r'<[^>]+>', '', G['h1']), 'description': G['desc'], 'datePublished': G.get('date', TODAY), 'dateModified': G.get('date', TODAY), 'author': {'@type': 'Person', '@id': PERSON_ID, 'name': 'Robin Humbert', 'url': SITE + 'a-propos'}, 'publisher': PROVIDER, 'image': SITE + 'img/' + G.get('img', 'arboriste_grimpeur-2') + '.jpg', 'mainEntityOfPage': url('conseils/' + slug), 'inLanguage': 'fr-CH'}, breadcrumb_ld(trail)]
     if G.get('faq'): ld.append(faq_ld([(q['q'], q['a']) for q in G['faq']]))
     write(slug, head('conseils/' + slug, G['title'], G['desc'], og_img=G.get('img', 'arboriste_grimpeur-2'), ld=jsonld(*ld)) + header('conseils') + p + footer(), subdir='conseils')
     register('conseils/' + slug, '0.7', G.get('date'))
