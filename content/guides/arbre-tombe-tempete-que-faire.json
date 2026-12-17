@@ -137,18 +137,61 @@
   }
  ],
  "sources": [
-  {"titre": "Suva, Tempêtes, intempéries, orages : comment réagir ?", "url": "https://www.suva.ch/fr-ch/news/securite-au-travail/que-faire-en-cas-de-tempete"},
-  {"titre": "Suva, Sécurité lors de l'exploitation des chablis – waldwissen.net (WSL)", "url": "https://www.waldwissen.net/fr/planification/technique-forestiere/securite-au-travail/securite-lors-de-lexploitation-des-chablis"},
-  {"titre": "INRAE, étude de P. Défossez et al. sur la teneur en eau du sol et la résistance des arbres au vent (Forest Ecology and Management, 2021)", "url": "https://www.inrae.fr/en/news/weathering-storm-first-time-study-impact-soil-water-content-tree-resistance"},
-  {"titre": "ECA Jura, Couverture d'assurance (assurance obligatoire des bâtiments)", "url": "https://www.eca-jura.ch/fr/Assurance/Assurance/Couverture-d-assurance/Couverture-d-assurance.html"},
-  {"titre": "ECA Jura, Déclaration de sinistre", "url": "https://www.eca-jura.ch/fr/Sinistre/Declaration-de-sinistre/Declaration-de-sinistre.html"},
-  {"titre": "ECA Jura, Mesures d'urgence", "url": "https://www.eca-jura.ch/fr/Sinistre/Mesures-d-urgence/Mesures-d-urgence.html"},
-  {"titre": "Canton du Jura, loi sur la protection et l'assurance des bâtiments du 29 avril 2015 (RSJU 873.11) – LexFind", "url": "https://www.lexfind.ch/tolv/47716/fr"},
-  {"titre": "ECAP Neuchâtel, Couverture d'assurance", "url": "https://www.ecap-ne.ch/assurer-2/couverture-dassurance/"},
-  {"titre": "ECAP Neuchâtel, Un sinistre ? Que faire ?", "url": "https://www.ecap-ne.ch/sinistre-que-faire/"},
-  {"titre": "Assurance immobilière Berne (AIB), GVB Standard : assurance obligatoire des bâtiments", "url": "https://gvb.ch/fr/assurances/gvb-standard.html"},
-  {"titre": "Ordonnance sur la surveillance (OS, RS 961.011), art. 171 et 173 – Fedlex", "url": "https://www.fedlex.admin.ch/eli/cc/2005/735/fr#art_173"},
-  {"titre": "Code des obligations (RS 220), art. 41 – Fedlex", "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_41"},
-  {"titre": "Loi fédérale sur les forêts (LFo, RS 921.0), art. 21 – Fedlex", "url": "https://www.fedlex.admin.ch/eli/cc/1992/2521_2521_2521/fr#art_21"}
- ]
+  {
+   "titre": "Suva, Tempêtes, intempéries, orages : comment réagir ?",
+   "url": "https://www.suva.ch/fr-ch/news/securite-au-travail/que-faire-en-cas-de-tempete"
+  },
+  {
+   "titre": "Suva, Sécurité lors de l'exploitation des chablis – waldwissen.net (WSL)",
+   "url": "https://www.waldwissen.net/fr/planification/technique-forestiere/securite-au-travail/securite-lors-de-lexploitation-des-chablis"
+  },
+  {
+   "titre": "INRAE, étude de P. Défossez et al. sur la teneur en eau du sol et la résistance des arbres au vent (Forest Ecology and Management, 2021)",
+   "url": "https://www.inrae.fr/en/news/weathering-storm-first-time-study-impact-soil-water-content-tree-resistance"
+  },
+  {
+   "titre": "ECA Jura, Couverture d'assurance (assurance obligatoire des bâtiments)",
+   "url": "https://www.eca-jura.ch/fr/Assurance/Assurance/Couverture-d-assurance/Couverture-d-assurance.html"
+  },
+  {
+   "titre": "ECA Jura, Déclaration de sinistre",
+   "url": "https://www.eca-jura.ch/fr/Sinistre/Declaration-de-sinistre/Declaration-de-sinistre.html"
+  },
+  {
+   "titre": "ECA Jura, Mesures d'urgence",
+   "url": "https://www.eca-jura.ch/fr/Sinistre/Mesures-d-urgence/Mesures-d-urgence.html"
+  },
+  {
+   "titre": "Canton du Jura, loi sur la protection et l'assurance des bâtiments du 29 avril 2015 (RSJU 873.11) – LexFind",
+   "url": "https://www.lexfind.ch/tolv/47716/fr"
+  },
+  {
+   "titre": "ECAP Neuchâtel, Couverture d'assurance",
+   "url": "https://www.ecap-ne.ch/assurer-2/couverture-dassurance/"
+  },
+  {
+   "titre": "ECAP Neuchâtel, Un sinistre ? Que faire ?",
+   "url": "https://www.ecap-ne.ch/sinistre-que-faire/"
+  },
+  {
+   "titre": "Assurance immobilière Berne (AIB), GVB Standard : assurance obligatoire des bâtiments",
+   "url": "https://gvb.ch/fr/assurances/gvb-standard.html"
+  },
+  {
+   "titre": "Ordonnance sur la surveillance (OS, RS 961.011), art. 171 et 173 – Fedlex",
+   "url": "https://www.fedlex.admin.ch/eli/cc/2005/735/fr#art_173"
+  },
+  {
+   "titre": "Code des obligations (RS 220), art. 41 – Fedlex",
+   "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_41"
+  },
+  {
+   "titre": "Loi fédérale sur les forêts (LFo, RS 921.0), art. 21 – Fedlex",
+   "url": "https://www.fedlex.admin.ch/eli/cc/1992/2521_2521_2521/fr#art_21"
+  }
+ ],
+ "cta_inline": {
+  "titre": "Un arbre tombé ou penché chez vous ?",
+  "texte": "Appelez Robin : nous venons évaluer l'arbre, le sécuriser et le dégager. Vous recevez les photos et la facture détaillée pour votre assurance."
+ }
 }

@@ -1,6 +1,6 @@
 {
- "title": "Autorisation d'abattage d'arbre : Jura, Neuchâtel, Berne | Arboritaille",
- "desc": "Faut-il une autorisation pour abattre ou élaguer un arbre ? Les règles du Jura, de Neuchâtel et du canton de Berne, avec les sources officielles.",
+ "title": "Abattre un arbre chez soi : faut-il une autorisation ? | Arboritaille",
+ "desc": "Jura, Neuchâtel, Berne : quand une autorisation est obligatoire pour abattre ou élaguer un arbre sur votre terrain, qui la délivre, sources officielles.",
  "titre_court": "Abattre un arbre : quelle autorisation ?",
  "categorie": "Réglementation",
  "h1": "Faut-il une <em>autorisation</em> pour abattre ou élaguer un arbre ?",
@@ -162,5 +162,9 @@
    "titre": "Saint-Imier : règlement de l'affectation du sol et de construction (2013), art. 72 et 73",
    "url": "https://www.saint-imier.ch/wp-content/uploads/2024/03/st-imier_-reglements-communaux-7_28.pdf"
   }
- ]
+ ],
+ "cta_inline": {
+  "titre": "Vous prévoyez d'abattre un arbre ?",
+  "texte": "Nous venons voir l'arbre, vous conseillons sur la méthode et sur une éventuelle autorisation communale, puis vous remettons un devis. Visite et devis gratuits."
+ }
 }

@@ -315,3 +315,7 @@ em.hl{font-style:italic;color:var(--orange);font-weight:500}
 .sources{margin:2.5rem 0 0;padding:1.1rem 1.3rem;background:var(--sand);border-radius:var(--radius);font-size:.9rem}
 .sources ul{margin:.5rem 0 0;padding-left:1.2rem}
 .sources li{margin:.25rem 0}
+.cta-inline{background:var(--sand);border:1px solid #e3d9c6;border-left:4px solid var(--orange);border-radius:12px;padding:1.2rem 1.4rem;margin:2rem 0}
+.cta-inline strong{display:block;font-size:1.15rem;color:var(--green-900);margin-bottom:.35rem}
+.cta-inline p{margin:0 0 .9rem}
+.cta-inline-btns{display:flex;flex-wrap:wrap;gap:.6rem}

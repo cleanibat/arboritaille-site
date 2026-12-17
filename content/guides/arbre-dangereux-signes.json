@@ -1,6 +1,6 @@
 {
- "title": "Arbre dangereux : 7 signes à reconnaître, que faire | Arboritaille",
- "desc": "Champignons au pied, fissure, écorce incluse, sol soulevé, bois mort : les signes d'un arbre dangereux, la responsabilité du propriétaire et quand appeler.",
+ "title": "Arbre dangereux ou mort : 7 signes à repérer depuis le sol | Arboritaille",
+ "desc": "Branche morte, champignons, tronc creux ou pourri, fissure : comment savoir si un arbre est dangereux, et quand faire venir un arboriste.",
  "titre_court": "Arbre dangereux : les signes à reconnaître",
  "categorie": "Sécurité",
  "h1": "Arbre dangereux : <em>sept signes</em> à reconnaître depuis le sol",
@@ -143,16 +143,53 @@
   }
  ],
  "sources": [
-  {"titre": "Code des obligations (RS 220), art. 41, 58 et 59 – Fedlex", "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_58"},
-  {"titre": "Code civil suisse (RS 210), art. 679 – Fedlex", "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr#art_679"},
-  {"titre": "Tribunal fédéral, ATF 112 II 439 du 12 novembre 1986 (branches avançant sur la route, art. 41 et 58 CO)", "url": "https://servat.unibe.ch/dfr/bge/c2112439.html"},
-  {"titre": "A. Helbling, La responsabilité du propriétaire forestier en cas de sinistre, La Forêt 3/2010 – waldwissen.net (WSL)", "url": "https://www.waldwissen.net/fr/economie-forestiere/gestion-dentreprise/droit-et-lois/responsabilite-du-proprietaire"},
-  {"titre": "D. Rigling, Champignons lignicoles, Institut fédéral de recherches WSL – waldwissen.net", "url": "https://www.waldwissen.net/fr/habitat-forestier/champignons-et-lichens/champignons-lignicoles"},
-  {"titre": "Office fédéral de l'environnement OFEV, Dépérissement des pousses du frêne", "url": "https://www.bafu.admin.ch/fr/deperissement-des-pousses-du-frene"},
-  {"titre": "D. Slater, R. Ennos, The Level of Occlusion of Included Bark Affects the Strength of Bifurcations in Hazel, Arboriculture & Urban Forestry 41(4), 2015", "url": "https://auf.isa-arbor.com/content/41/4/194"},
-  {"titre": "INRAE, étude de P. Défossez et al. sur la teneur en eau du sol et la résistance des arbres au vent (Forest Ecology and Management, 2021)", "url": "https://www.inrae.fr/en/news/weathering-storm-first-time-study-impact-soil-water-content-tree-resistance"},
-  {"titre": "A. von Schönborn, Verkehrssicherung und Baumkontrolle, LWF aktuell 62, 2008 – waldwissen.net", "url": "https://www.waldwissen.net/de/waldwirtschaft/betriebsfuehrung/recht-und-gesetze/verkehrssicherung-und-baumkontrolle"},
-  {"titre": "U. Wegmann, Le bois mort ne doit pas représenter de danger, La Forêt 10/2011 – waldwissen.net (WSL)", "url": "https://www.waldwissen.net/fr/planification/technique-forestiere/securite-au-travail/le-bois-mort-ne-doit-pas-representer-de-danger"},
-  {"titre": "C. Reeves, Identifying Hazard Trees (FORFS 17-02), University of Kentucky Cooperative Extension, 2017", "url": "https://forestry.mgcafe.uky.edu/sites/forestry.ca.uky.edu/files/id_hazardous_trees.pdf"}
- ]
+  {
+   "titre": "Code des obligations (RS 220), art. 41, 58 et 59 – Fedlex",
+   "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_58"
+  },
+  {
+   "titre": "Code civil suisse (RS 210), art. 679 – Fedlex",
+   "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr#art_679"
+  },
+  {
+   "titre": "Tribunal fédéral, ATF 112 II 439 du 12 novembre 1986 (branches avançant sur la route, art. 41 et 58 CO)",
+   "url": "https://servat.unibe.ch/dfr/bge/c2112439.html"
+  },
+  {
+   "titre": "A. Helbling, La responsabilité du propriétaire forestier en cas de sinistre, La Forêt 3/2010 – waldwissen.net (WSL)",
+   "url": "https://www.waldwissen.net/fr/economie-forestiere/gestion-dentreprise/droit-et-lois/responsabilite-du-proprietaire"
+  },
+  {
+   "titre": "D. Rigling, Champignons lignicoles, Institut fédéral de recherches WSL – waldwissen.net",
+   "url": "https://www.waldwissen.net/fr/habitat-forestier/champignons-et-lichens/champignons-lignicoles"
+  },
+  {
+   "titre": "Office fédéral de l'environnement OFEV, Dépérissement des pousses du frêne",
+   "url": "https://www.bafu.admin.ch/fr/deperissement-des-pousses-du-frene"
+  },
+  {
+   "titre": "D. Slater, R. Ennos, The Level of Occlusion of Included Bark Affects the Strength of Bifurcations in Hazel, Arboriculture & Urban Forestry 41(4), 2015",
+   "url": "https://auf.isa-arbor.com/content/41/4/194"
+  },
+  {
+   "titre": "INRAE, étude de P. Défossez et al. sur la teneur en eau du sol et la résistance des arbres au vent (Forest Ecology and Management, 2021)",
+   "url": "https://www.inrae.fr/en/news/weathering-storm-first-time-study-impact-soil-water-content-tree-resistance"
+  },
+  {
+   "titre": "A. von Schönborn, Verkehrssicherung und Baumkontrolle, LWF aktuell 62, 2008 – waldwissen.net",
+   "url": "https://www.waldwissen.net/de/waldwirtschaft/betriebsfuehrung/recht-und-gesetze/verkehrssicherung-und-baumkontrolle"
+  },
+  {
+   "titre": "U. Wegmann, Le bois mort ne doit pas représenter de danger, La Forêt 10/2011 – waldwissen.net (WSL)",
+   "url": "https://www.waldwissen.net/fr/planification/technique-forestiere/securite-au-travail/le-bois-mort-ne-doit-pas-representer-de-danger"
+  },
+  {
+   "titre": "C. Reeves, Identifying Hazard Trees (FORFS 17-02), University of Kentucky Cooperative Extension, 2017",
+   "url": "https://forestry.mgcafe.uky.edu/sites/forestry.ca.uky.edu/files/id_hazardous_trees.pdf"
+  }
+ ],
+ "cta_inline": {
+  "titre": "Un de ces signes sur votre arbre ?",
+  "texte": "Appelez Robin ou envoyez-nous une photo. Nous venons examiner l'arbre et vous disons s'il faut le tailler, le haubaner ou l'abattre. Visite et devis gratuits."
+ }
 }

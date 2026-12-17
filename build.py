@@ -673,7 +673,22 @@ def render_sections(secs):
         if sec.get('notice'): out += f'<div class="notice">{sec["notice"]}</div>'
     return out
 
+def inline_cta(G):
+    c = G.get('cta_inline')
+    if not c: return ''
+    return (f'<aside class="cta-inline"><strong>{esc(c["titre"])}</strong><p>{esc(c["texte"])}</p>'
+            f'<div class="cta-inline-btns"><a class="btn btn-primary btn-sm" href="tel:{PHONE_INTL}">{I["PHONE"]} {PHONE}</a>'
+            f'<a class="btn btn-outline btn-sm" href="/contact">Demander un devis</a></div></aside>')
+
+def guide_cut(secs):
+    """Index de la première section titrée (h2) après la moitié de l'article."""
+    half = len(secs) // 2
+    for i in range(half, len(secs)):
+        if secs[i].get('h2'): return i
+    return half
+
 def build_guide(slug, G):
+    cut = guide_cut(G['sections'])
     trail = [('Accueil', 'index'), ('Conseils', 'conseils'), (G['titre_court'], 'conseils/' + slug)]
     toc = ''.join(f'<li><a href="#{slugify(s["h2"])}">{esc(s["h2"])}</a></li>' for s in G['sections'] if s.get('h2'))
     body = f'''<article class="article">
@@ -684,7 +699,7 @@ def build_guide(slug, G):
   <div class="article-meta"><span>Par Robin Humbert, arboriste-grimpeur</span><span>Mis à jour le {datetime.date.fromisoformat(G.get('date', TODAY)).strftime('%d.%m.%Y')}</span><span>{G.get('duree', '5')} min de lecture</span></div>
   {'<figure>' + pic(G['img'], G.get('img_alt', ''), lazy=False) + '</figure>' if G.get('img') else ''}
   <div class="toc"><strong>Au sommaire</strong><ol>{toc}</ol></div>
-  {render_sections(G['sections'])}
+  {render_sections(G['sections'][:cut])}{inline_cta(G)}{render_sections(G['sections'][cut:])}
   {('<div class="sources"><strong>Sources</strong><ul>' + ''.join(f'<li><a href="{esc(s["url"])}" rel="noopener nofollow" target="_blank">{esc(s["titre"])}</a></li>' for s in G['sources']) + '</ul></div>') if G.get('sources') else ''}
   <div class="author"><img src="/img/w/arboriste_grimpeur-15-800.webp" alt="" loading="lazy" width="64" height="64"><div><strong>Robin Humbert</strong><p>Arboriste-grimpeur, fondateur d'Arboritaille à Courgenay (JU). Taille raisonnée, abattage, démontage, plantation et diagnostic dans le Jura, à Neuchâtel, à Bienne et dans le canton de Berne. <a href="/a-propos">En savoir plus</a></p></div></div>
 </article>'''

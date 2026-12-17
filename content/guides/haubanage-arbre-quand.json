@@ -123,9 +123,25 @@
   }
  ],
  "sources": [
-  {"titre": "pbs Baumsicherungsprodukte GmbH, notice de montage cobra « Kronensicherung » (règles de pose selon ZTV-Baumpflege, durabilité)", "url": "https://cdn.grube.de/sw/media/pdf/59/da/82/Anl_Cobra-Kronensicherung-DEnTFgY91XTOA4H.pdf"},
-  {"titre": "pbs Baumsicherungsprodukte GmbH, Tree cabling systems cobra (durée de service et diamètres par modèle)", "url": "https://www.cobranet.de/en_US/kronensicherungen"},
-  {"titre": "B. Campanella, B. Dumont, Haubanage et gestion du risque : possibilités et limites des méthodes appliquées actuellement en Wallonie, Université de Liège (Gembloux Agro-Bio Tech), 2010", "url": "https://orbi.uliege.be/bitstream/2268/61016/1/Haubanage%20et%20gestion%20du%20risque.pdf"},
-  {"titre": "D. Slater, R. Ennos, The Level of Occlusion of Included Bark Affects the Strength of Bifurcations in Hazel, Arboriculture & Urban Forestry 41(4), 2015", "url": "https://auf.isa-arbor.com/content/41/4/194"}
- ]
+  {
+   "titre": "pbs Baumsicherungsprodukte GmbH, notice de montage cobra « Kronensicherung » (règles de pose selon ZTV-Baumpflege, durabilité)",
+   "url": "https://cdn.grube.de/sw/media/pdf/59/da/82/Anl_Cobra-Kronensicherung-DEnTFgY91XTOA4H.pdf"
+  },
+  {
+   "titre": "pbs Baumsicherungsprodukte GmbH, Tree cabling systems cobra (durée de service et diamètres par modèle)",
+   "url": "https://www.cobranet.de/en_US/kronensicherungen"
+  },
+  {
+   "titre": "B. Campanella, B. Dumont, Haubanage et gestion du risque : possibilités et limites des méthodes appliquées actuellement en Wallonie, Université de Liège (Gembloux Agro-Bio Tech), 2010",
+   "url": "https://orbi.uliege.be/bitstream/2268/61016/1/Haubanage%20et%20gestion%20du%20risque.pdf"
+  },
+  {
+   "titre": "D. Slater, R. Ennos, The Level of Occlusion of Included Bark Affects the Strength of Bifurcations in Hazel, Arboriculture & Urban Forestry 41(4), 2015",
+   "url": "https://auf.isa-arbor.com/content/41/4/194"
+  }
+ ],
+ "cta_inline": {
+  "titre": "Un arbre fragilisé que vous voulez garder ?",
+  "texte": "Nous évaluons si un haubanage convient ou si une autre solution est plus sûre. Visite et devis gratuits."
+ }
 }

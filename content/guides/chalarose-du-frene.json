@@ -1,6 +1,6 @@
 {
- "title": "Chalarose du frêne : symptômes, risques et que faire | Arboritaille",
- "desc": "La chalarose touche la grande majorité des frênes de Suisse. Symptômes, risque de chute, arbres à conserver ou à abattre : nos repères, selon le WSL et l'OFEV.",
+ "title": "Chalarose du frêne : que faire de votre frêne malade ? | Arboritaille",
+ "desc": "Symptômes, risque de chute, frêne à garder ou à abattre : que faire face à la chalarose, qui touche la plupart des frênes de Suisse (WSL, OFEV).",
  "titre_court": "Chalarose du frêne : que faire ?",
  "categorie": "Santé des arbres",
  "h1": "Chalarose du frêne : <em>reconnaître la maladie et décider</em>",
@@ -155,5 +155,9 @@
    "titre": "Loi fédérale sur les forêts (LFo, RS 921.0), art. 21",
    "url": "https://www.fedlex.admin.ch/eli/cc/1992/2521_2521_2521/fr#art_21"
   }
- ]
+ ],
+ "cta_inline": {
+  "titre": "Un frêne qui dépérit chez vous ?",
+  "texte": "Nous examinons votre frêne et vous disons s'il peut être conservé ou s'il vaut mieux le démonter avant qu'il devienne dangereux. Visite et devis gratuits."
+ }
 }
