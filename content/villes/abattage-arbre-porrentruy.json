@@ -66,5 +66,28 @@
  "cta_h2": "Un arbre à abattre à Porrentruy ?",
  "cta_lead": "Visite et devis gratuits, à la corde ou à la grue selon le site.",
  "approach_img": "demontage_arbre_porrentruy",
- "approach_alt": "Démontage d'un arbre à Porrentruy par Arboritaille"
+ "approach_alt": "Démontage d'un arbre à Porrentruy par Arboritaille",
+ "prestations_lead": "Abattage direct dans un grand jardin, démontage en cour ou levage depuis la rue : en Ajoie, nous retenons la solution la plus simple qui reste sûre.",
+ "approche": {
+  "h2": "Corde ou grue : comment nous tranchons",
+  "lead": "À Porrentruy, nous avons employé les deux. Le choix dépend de quatre questions simples.",
+  "items": [
+   [
+    "La rue peut-elle accueillir une grue ?",
+    "Il faut un sol stable, de la place pour les appuis et un passage libre au-dessus des toits."
+   ],
+   [
+    "Le tronc supporte-t-il un grimpeur ?",
+    "Un arbre creux ou fendu ne s'escalade pas sans risque : la grue ou la nacelle prend alors le relais."
+   ],
+   [
+    "Que trouve-t-on dessous ?",
+    "Verrière, mur ancien ou massif : plus le sol est fragile, plus les pièces sont petites et retenues."
+   ],
+   [
+    "Où va le bois ?",
+    "Bûches pour votre cheminée ou chargement complet : la réponse détermine la découpe au sol."
+   ]
+  ]
+ }
 }

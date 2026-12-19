@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à tailler à Moutier ?",
- "cta_lead": "Jardin plat ou talus raide : visite et devis gratuits."
+ "cta_lead": "Jardin plat ou talus raide : visite et devis gratuits.",
+ "prestations_lead": "Sur un terrain en pente, nous taillons pour alléger après l'hiver, dégager une toiture en contrebas ou laisser passer la lumière.",
+ "approche": {
+  "h2": "Grimper là où aucune machine ne passe",
+  "lead": "Sur les versants de Moutier, la corde remplace souvent la nacelle. Quatre points guident le chantier.",
+  "items": [
+   [
+    "Choisir les points d'ancrage",
+    "Avant de monter, nous vérifions le tronc, les fourches et le sol au pied de l'arbre, plus exposé au ravinement sur un talus."
+   ],
+   [
+    "Commencer par le côté aval",
+    "Les branches tournées vers le toit ou le chemin du dessous sont traitées en premier, toujours assurées."
+   ],
+   [
+    "Garder l'équilibre de la couronne",
+    "Un arbre de pente s'étire vers la lumière. Nous allégeons ce côté sans vider l'autre."
+   ],
+   [
+    "Remonter ou descendre les branches",
+    "Selon le terrain, elles rejoignent la route du haut ou celle du bas. Le choix est fait lors de la visite."
+   ]
+  ]
+ }
 }

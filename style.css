@@ -190,6 +190,7 @@ em.hl{font-style:italic;color:var(--orange);font-weight:500}
 .zone-col li a:hover,.chips a:hover{border-color:var(--green-500);background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
 .zone .chips a{background:#fff}
+.chips span{display:inline-block;background:#fff;padding:.35rem .75rem;border-radius:999px;font-size:.88rem;color:var(--green-900)}
 .zone-map-box{background:#fff;border-radius:18px;padding:1.25rem;box-shadow:0 10px 30px rgba(15,32,23,.06);max-width:760px;margin:2.25rem auto 0}
 .zone-map{width:100%;height:auto;display:block}
 .map-canton{fill:#e3e9d6;stroke:#fff;stroke-width:2.5}

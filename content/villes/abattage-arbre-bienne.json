@@ -66,5 +66,28 @@
  "cta_h2": "Un arbre à abattre à Bienne ?",
  "cta_lead": "Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.",
  "approach_img": "demontage_saule_port",
- "approach_alt": "Démontage d'un saule à Port, près de Bienne"
+ "approach_alt": "Démontage d'un saule à Port, près de Bienne",
+ "prestations_lead": "Saule devenu trop lourd, arbre coincé derrière un immeuble, tronc contre une façade : en ville, la rétention à la corde est la règle.",
+ "approche": {
+  "h2": "Un démontage en milieu dense, préparé avec le voisinage",
+  "lead": "À Bienne, la coupe dure quelques heures. La réussite tient à ce qui a été réglé avant.",
+  "items": [
+   [
+    "Trouver où poser le broyeur",
+    "Cour, trottoir ou place de parc : l'emplacement est choisi pendant la visite et inscrit au devis."
+   ],
+   [
+    "Avertir en deux langues",
+    "Un avis en français et en allemand peut être remis à la gérance pour les habitants."
+   ],
+   [
+    "Descendre sans balancer",
+    "Près des balcons, les tronçons sont courts, attachés, puis accompagnés jusqu'au sol."
+   ],
+   [
+    "Passer par-dessus le toit si nécessaire",
+    "Pour un arbre enfermé derrière un bâtiment, nous organisons un levage à la grue."
+   ]
+  ]
+ }
 }

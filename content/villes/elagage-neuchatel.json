@@ -64,5 +64,28 @@
   }
  ],
  "cta_h2": "Un arbre à tailler à Neuchâtel ?",
- "cta_lead": "Visite et devis gratuits. Nous mesurons le tronc et vérifions la règle communale."
+ "cta_lead": "Visite et devis gratuits. Nous mesurons le tronc et vérifions la règle communale.",
+ "prestations_lead": "Éclaircie pour la vue, couronne relevée au-dessus d'une terrasse, bois mort retiré : la taille s'adapte à l'arbre, sur le coteau comme au bord du lac.",
+ "approche": {
+  "h2": "Tailler à Neuchâtel : le mètre ruban d'abord, la scie ensuite",
+  "lead": "Entre la règle des 60 cm, la pente et la vue à préserver, une taille se prépare avant de monter dans l'arbre.",
+  "items": [
+   [
+    "Mesurer et regarder depuis la maison",
+    "Nous relevons la circonférence du tronc, puis nous nous plaçons à la fenêtre ou sur la terrasse d'où la vue est attendue."
+   ],
+   [
+    "Choisir les branches une à une",
+    "Quelques branches bien choisies suffisent souvent à rouvrir un angle sur le lac. La cime reste en place."
+   ],
+   [
+    "Faire la demande quand elle s'impose",
+    "Si la taille prévue est importante et que l'arbre dépasse le seuil, la Direction des travaux publics doit donner son accord avant les travaux."
+   ],
+   [
+    "Descendre les branches par l'escalier",
+    "Sur le coteau, les coupes sont portées jusqu'à la rue, puis broyées ou emportées."
+   ]
+  ]
+ }
 }

@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à abattre au Locle, aux Brenets ou au Prévoux ?",
- "cta_lead": "Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées."
+ "cta_lead": "Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.",
+ "prestations_lead": "Épicéa de bordure, érable fendu, arbre couché sur une clôture : en altitude, l'abattage se fait rarement d'une seule pièce.",
+ "approche": {
+  "h2": "Un grand résineux près d'un toit : notre façon de faire",
+  "lead": "Au Locle, la lisière est proche et les épicéas sont hauts. L'arbre descend par sections.",
+  "items": [
+   [
+    "Situer la limite de la forêt",
+    "Jardin ou lisière, l'interlocuteur change. Nous éclaircissons ce point avant toute date."
+   ],
+   [
+    "Ébrancher en montant",
+    "Le grimpeur retire les branches au fur et à mesure, puis coupe la cime et l'accompagne à la corde."
+   ],
+   [
+    "Bloquer les rondins dans la pente",
+    "Chaque section est calée dès qu'elle touche le sol, pour qu'elle ne parte pas vers la route."
+   ],
+   [
+    "Ranger ou emporter le bois",
+    "L'épicéa peut rester sur place, débité à la longueur voulue, ou quitter le terrain avec les branches."
+   ]
+  ]
+ }
 }

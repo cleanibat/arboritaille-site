@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à tailler à Delémont ?",
- "cta_lead": "Visite et devis gratuits. Nous vous disons si la taille prévue demande une autorisation."
+ "cta_lead": "Visite et devis gratuits. Nous vous disons si la taille prévue demande une autorisation.",
+ "prestations_lead": "Autour des villas et des immeubles delémontains, nous taillons pour rendre de la lumière, écarter les branches d'une façade ou respecter une limite de parcelle.",
+ "approche": {
+  "h2": "Rester sous l'élagage sévère, quand c'est possible",
+  "lead": "À Delémont, l'ampleur de la taille décide de la démarche. Nous commençons donc par ce point.",
+  "items": [
+   [
+    "Relever le diamètre du tronc",
+    "À partir de 20 cm, une taille forte passe par la commune. Nous prenons la mesure devant vous."
+   ],
+   [
+    "Comparer deux options",
+    "Une taille légère suffit-elle à rendre la lumière ? Nous vous expliquons ce qu'elle apporte, et ce qu'une réduction plus forte impliquerait."
+   ],
+   [
+    "Écrire ce qui sera retiré",
+    "Le devis décrit les branches concernées et la période. Vous savez à quoi ressemblera l'arbre après notre passage."
+   ],
+   [
+    "Travailler entre deux jardins",
+    "Les branches côté voisin sont retenues et ramenées chez vous avant d'être broyées ou évacuées."
+   ]
+  ]
+ }
 }

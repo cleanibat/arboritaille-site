@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à abattre à Delémont ?",
- "cta_lead": "Visite et devis gratuits. Nous préparons la demande d'autorisation avec vous."
+ "cta_lead": "Visite et devis gratuits. Nous préparons la demande d'autorisation avec vous.",
+ "prestations_lead": "Arbre dépérissant, racines contre un mur, tronc trop près d'une villa : dès 20 cm de diamètre, la technique compte autant que le dossier.",
+ "approche": {
+  "h2": "Dossier communal et démontage : l'ordre des choses",
+  "lead": "À Delémont, deux chantiers se suivent : le formulaire, puis l'arbre.",
+  "items": [
+   [
+    "Réunir les motifs",
+    "Photos, diamètre, défauts visibles et distance au bâtiment : nous rassemblons ce que la commune a besoin de savoir."
+   ],
+   [
+    "Prévoir l'émolument et la compensation",
+    "La Ville facture la demande et une replantation est exigée. Mieux vaut le savoir avant de se décider."
+   ],
+   [
+    "Intervenir après l'accord",
+    "Le démontage commence une fois la réponse reçue, sauf danger à traiter avec le service communal."
+   ],
+   [
+    "Planter le remplaçant",
+    "Nous proposons une essence adaptée à la place restante, pour éviter de retrouver le même problème plus tard."
+   ]
+  ]
+ }
 }

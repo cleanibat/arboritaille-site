@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à abattre à La Chaux-de-Fonds ?",
- "cta_lead": "Cour d'immeuble ou jardin enclavé : visite et devis gratuits."
+ "cta_lead": "Cour d'immeuble ou jardin enclavé : visite et devis gratuits.",
+ "prestations_lead": "Cime cassée par la neige, résineux devenu trop grand près d'un immeuble, arbre de cour dépérissant : ces situations se règlent presque toujours par un démontage.",
+ "approche": {
+  "h2": "Faire descendre un arbre entre quatre façades",
+  "lead": "Dans une cour d'îlot, tout passe par la corde et par le porche.",
+  "items": [
+   [
+    "Reconnaître la cour",
+    "Nous mesurons le passage de sortie, repérons les vitrages et cherchons l'endroit où poser les tronçons."
+   ],
+   [
+    "Interroger la Ville",
+    "La question de l'autorisation est posée avant de fixer le chantier, avec la situation exacte de l'arbre."
+   ],
+   [
+    "Débiter court",
+    "La longueur des pièces dépend de la largeur du porche, pas de celle du camion."
+   ],
+   [
+    "Tenir compte de la neige",
+    "En hiver, l'accès et la place de dépôt doivent être dégagés. Sinon, l'intervention est reportée."
+   ]
+  ]
+ }
 }

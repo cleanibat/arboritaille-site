@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à abattre à Moutier ?",
- "cta_lead": "En pente ou près d'un bâtiment : visite et devis gratuits."
+ "cta_lead": "En pente ou près d'un bâtiment : visite et devis gratuits.",
+ "prestations_lead": "Arbre penché vers l'aval, tronc fendu au-dessus d'une route, sujet trop grand pour son talus : le relief décide de la technique.",
+ "approche": {
+  "h2": "Sur la pente, chaque pièce a sa place",
+  "lead": "À Moutier, la question n'est pas seulement de couper, mais d'empêcher le bois de partir.",
+  "items": [
+   [
+    "Trouver un replat",
+    "Nous repérons où déposer les sections avant de monter. Sans replat, les pièces sont plus courtes et restent attachées jusqu'au sol."
+   ],
+   [
+    "Fermer le bas du terrain",
+    "Chemin, jardin ou route situés en contrebas sont tenus libres pendant les coupes."
+   ],
+   [
+    "Garder la souche en terre",
+    "Sur un talus, les racines retiennent le sol. Nous discutons avec vous avant de proposer un rognage."
+   ],
+   [
+    "Vérifier la règle jurassienne",
+    "Depuis le changement de canton, nous partons du règlement communal en vigueur."
+   ]
+  ]
+ }
 }

@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à alléger avant l'hiver au Locle ?",
- "cta_lead": "Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées."
+ "cta_lead": "Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.",
+ "prestations_lead": "En ville, aux Brenets ou au Prévoux, nos tailles répondent à trois besoins : la neige, la lumière dans les cours et la sécurité le long des rues.",
+ "approche": {
+  "h2": "Préparer l'arbre avant les premières neiges",
+  "lead": "Au Locle, mieux vaut tailler avant l'hiver. Voici comment nous procédons.",
+  "items": [
+   [
+    "Venir voir l'arbre dès la fin de l'été",
+    "Nous cherchons les branches trop étendues, le bois sec et les anciennes cassures de neige."
+   ],
+   [
+    "Alléger les extrémités",
+    "Raccourcir le bout des longues branches diminue le poids de neige qu'elles portent, sans toucher à la cime."
+   ],
+   [
+    "Dégager la rue et les chéneaux",
+    "Trottoir, carrefour, sortie de garage, bord de toit : nous relevons ce qui gêne et laissons le reste."
+   ],
+   [
+    "Reprendre au printemps si besoin",
+    "Après un hiver rude, un passage permet de recouper proprement ce qui a cédé."
+   ]
+  ]
+ }
 }

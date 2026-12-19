@@ -97,6 +97,8 @@ def pic(name, alt, cls='', lazy=True, card=False, style=''):
 COMMUNES = json.load(open('data/communes_zone.json', encoding='utf-8'))
 CANTON_SLUG = {'JU': 'arboriste-canton-du-jura', 'NE': 'arboriste-canton-de-neuchatel', 'BE': 'arboriste-bienne-canton-de-berne'}
 CANTON_NAME = {'JU': 'Canton du Jura', 'NE': 'Canton de Neuchâtel', 'BE': 'Bienne et canton de Berne', 'FR': 'Canton de Fribourg', 'VD': 'Canton de Vaud'}
+CANTON_DANS = {'JU': 'dans le Jura', 'NE': 'dans le canton de Neuchâtel', 'BE': 'dans le canton de Berne', 'FR': 'dans le canton de Fribourg', 'VD': 'dans le canton de Vaud'}
+CANTON_DU = {'JU': 'du Jura', 'NE': 'du canton de Neuchâtel', 'BE': 'du canton de Berne', 'FR': 'du canton de Fribourg', 'VD': 'du canton de Vaud'}
 CANTON_SHORT = {'JU': 'Jura', 'NE': 'Neuchâtel', 'BE': 'Berne', 'FR': 'Fribourg', 'VD': 'Vaud'}
 _dups = {n for n in [x['nom'] for x in COMMUNES] if [x['nom'] for x in COMMUNES].count(n) > 1}
 for c in COMMUNES:
@@ -248,7 +250,7 @@ def footer():
         <p style="margin-top:.8rem">Devis et visite gratuits, réponse sous 48 h ouvrées. Nous répondons aussi en allemand par écrit.</p>
       </div>
       <div><h4>Services</h4><ul>{serv}<li><a href="/collectivites-entreprises">Collectivités et entreprises</a></li></ul></div>
-      <div><h4>Zone d'intervention</h4><ul><li><a href="/zone-intervention">Toutes les communes</a></li>{zones}</ul><h4 style="margin-top:1.2rem">Élagage par ville</h4><ul>{villes_f}</ul><h4 style="margin-top:1.2rem">Abattage par ville</h4><ul>{villes_a}</ul></div>
+      <div><h4>Zone d'intervention</h4><ul><li><a href="/zone-intervention">Toutes les communes</a></li>{zones}<li><a href="/arboriste-neuchatel">Arboriste à Neuchâtel</a></li></ul><h4 style="margin-top:1.2rem">Élagage par ville</h4><ul>{villes_f}</ul><h4 style="margin-top:1.2rem">Abattage par ville</h4><ul>{villes_a}</ul></div>
       <div><h4>Conseils</h4><ul><li><a href="/conseils">Tous les conseils</a></li>{guides}</ul></div>
     </div>
     <div class="footer-bottom">
@@ -270,7 +272,15 @@ def footer():
 </html>
 '''
 
+_NOMS_LE = sorted({x['nom_court'] for x in COMMUNES if re.match(r'(Le|Les) ', x['nom_court'])}, key=len, reverse=True)
+_RE_LE = re.compile(r"\b([ÀàDd]e?) (Les?) (?=(?:" + '|'.join(re.escape(n.split(' ', 1)[1]) for n in _NOMS_LE) + r")\b)")
+def contractions(t):
+    """« à Le Locle » → « au Locle », « de Les Bois » → « des Bois » (noms de communes seulement)."""
+    M = {('à', 'Le'): 'au', ('à', 'Les'): 'aux', ('À', 'Le'): 'Au', ('À', 'Les'): 'Aux', ('de', 'Le'): 'du', ('de', 'Les'): 'des', ('De', 'Le'): 'Du', ('De', 'Les'): 'Des'}
+    return _RE_LE.sub(lambda m: (M[(m[1], m[2])] + ' ') if (m[1], m[2]) in M else m[0], t)
+
 def write(slug, html_body, subdir=''):
+    html_body = contractions(html_body)
     path = (subdir + '/' if subdir else '') + (slug if slug != 'index' else 'index') + '.html'
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     open(path, 'w', encoding='utf-8').write(html_body)
@@ -577,16 +587,16 @@ def build_canton(c):
     p += trust(C.HOME['trust'])
     if K.get('intro') or K.get('contexte'):
         ctx = ''.join(f'<div class="local-item"><h3>{I.get(x.get("icone", "TREE"), I["TREE"])}{esc(x["titre"])}</h3><p>{x["texte"]}</p></div>' for x in K.get('contexte', []))
-        p += f'<section class="section"><div class="wrap"><div class="prose" style="max-width:76ch;margin-inline:auto"><span class="eyebrow">Vos arbres dans le {esc(CANTON_SHORT[c])}</span><h2>{esc(K.get("intro_h2", "Ce que nous rencontrons le plus souvent"))}</h2>{K.get("intro", "")}</div><div class="local-grid">{ctx}</div></div></section>\n'
+        p += f'<section class="section"><div class="wrap"><div class="prose" style="max-width:76ch;margin-inline:auto"><span class="eyebrow">Vos arbres {esc(CANTON_DANS[c])}</span><h2>{esc(K.get("intro_h2", "Ce que nous rencontrons le plus souvent"))}</h2>{K.get("intro", "")}</div><div class="local-grid">{ctx}</div></div></section>\n'
     if K.get('reglement'):
         p += f'<section class="section-sm"><div class="narrow"><div class="notice"><strong>Autorisation d\'abattage et d\'élagage : {esc(CANTON_NAME[c])}.</strong> {K["reglement"]}</div></div></section>\n'
     p += services_tiles()
     vc = ville_chips([x for x in GRANDES_VILLES if BY_SLUG[x]['canton'] == c])
-    if vc: p += f'<section class="section-sm"><div class="wrap center"><span class="eyebrow">Grandes villes</span><h2>Élagage et abattage dans les villes du {esc(CANTON_SHORT[c])}</h2><ul class="chips" style="justify-content:center;margin-top:1rem">{vc}</ul></div></section>\n'
+    if vc: p += f'<section class="section-sm"><div class="wrap center"><span class="eyebrow">Grandes villes</span><h2>Élagage et abattage dans les villes {esc(CANTON_DU[c])}</h2><ul class="chips" style="justify-content:center;margin-top:1rem">{vc}</ul></div></section>\n'
     by_d = {}
     for x in cs: by_d.setdefault(x.get('district') or '', []).append(x)
     cols = ''.join(f'<div class="zone-col"><h3>{I["PIN"]}{esc(d or CANTON_SHORT[c])}</h3><ul>' + ''.join(f'<li>{commune_link(x)}</li>' for x in xs) + '</ul></div>' for d, xs in sorted(by_d.items()))
-    p += f'<section class="section zone"><div class="wrap"><div class="center"><span class="eyebrow">Communes</span><h2>Nos interventions dans le {esc(CANTON_SHORT[c])}, commune par commune</h2><p class="lead">{K.get("communes_lead", "Chaque page décrit les arbres, les contraintes et les règles propres à la commune.")}</p></div><div class="zone-grid">{cols}</div></div></section>\n'
+    p += f'<section class="section zone"><div class="wrap"><div class="center"><span class="eyebrow">Communes</span><h2>Nos interventions {esc(CANTON_DANS[c])}, commune par commune</h2><p class="lead">{K.get("communes_lead", "Chaque page décrit les arbres, les contraintes et les règles propres à la commune.")}</p></div><div class="zone-grid">{cols}</div></div></section>\n'
     if K.get('faq'): p += faq([(q['q'], q['a']) for q in K['faq']])
     p += cta(K.get('cta_img', 'reduction_tilleul_porrentruy'), K.get('cta_h2', 'Un arbre à tailler ou à abattre ?'), K.get('cta_lead', 'Visite et devis gratuits, sans engagement. Réponse sous 48 h ouvrées.'))
     ld = [{'@type': 'Service', 'name': f'Arboriste-grimpeur – {CANTON_NAME[c]}', 'provider': PROVIDER, 'areaServed': {'@type': 'AdministrativeArea', 'name': CANTON_NAME[c]}, 'url': url(slug)}, breadcrumb_ld(trail)]
@@ -642,14 +652,16 @@ def build_ville_service(slug, X):
     ctx = ''.join(f'<div class="local-item"><h3>{I.get(x.get("icone", "TREE"), I["TREE"])}{esc(x["titre"])}</h3><p>{x["texte"]}</p></div>' for x in X.get('contexte', []))
     notice = f'<div class="notice" style="max-width:76ch;margin:1.5rem auto 0">{X["reglement"]}</div>' if X.get('reglement') else ''
     p += f'<section class="section"><div class="wrap"><div class="prose" style="max-width:76ch;margin-inline:auto"><span class="eyebrow">{esc(X.get("intro_eyebrow", c["nom"]))}</span><h2>{X["intro_h2"]}</h2>{X["intro"]}</div><div class="local-grid">{ctx}</div>{notice}</div></section>\n'
-    p += cards(s['cards_eyebrow'], s['cards_h2'], s['cards_lead'], s['cards'], cols=3)
-    appr = list(s['approach'])
-    if X.get('approach_img'): appr[0], appr[1] = X['approach_img'], X['approach_alt']
-    p += approach(*appr)
-    p += process(s['process_h2'], s['process'])
+    # Blocs propres à la ville : pas de texte générique répété d'une page à l'autre (doublons mesurés le 19/12/2026)
+    L = X['approche']; verbe = 'élagage' if X['service'] == 'elagage-taille-arbres' else 'abattage'
+    puces = ''.join(f'<li><span>{it[2]}</span></li>' for it in s['cards'])
+    p += f'<section class="section-sm sand"><div class="wrap center"><span class="eyebrow">{esc(s["cards_eyebrow"])}</span><p class="lead">{esc(X["prestations_lead"])}</p><ul class="chips" style="justify-content:center;margin:1.2rem 0">{puces}</ul><a class="btn btn-outline btn-sm" href="{href(s["slug"])}">Nos techniques d\'{verbe} en détail</a></div></section>\n'
+    img, alt, badge, eyebrow = s['approach'][:4]
+    img, alt = X.get('approach_img', img), X.get('approach_alt', alt)
+    p += approach(img, alt, badge, eyebrow, esc(L['h2']), esc(L['lead']), [(esc(t), esc(d)) for t, d in L['items']], 'Planifier une visite gratuite')
     p += reviews(C.REVIEWS)
     p += f'<section class="section-sm zone"><div class="wrap"><span class="eyebrow">Voir aussi</span><h2>Nos autres interventions à {esc(c["nom"])}</h2><ul class="chips"><li><a href="{href(c["slug"])}">Arboriste-grimpeur à {esc(c["nom"])}</a></li>' + ''.join(f'<li><a href="{href(k)}">{esc(v["h1_plain"])}</a></li>' for k, v in VILLE_CONTENT.items() if v['commune'] == c['slug'] and k != slug) + f'<li><a href="{href(CANTON_SLUG[c["canton"]])}">{esc(CANTON_NAME[c["canton"]])}</a></li></ul></div></section>\n'
-    autres = ''.join(f'<li><a href="{href(k)}">{esc(BY_SLUG[v["commune"]]["nom"])}</a></li>' for g in GRANDES_VILLES for k, v in VILLE_CONTENT.items() if v['commune'] == g and v['service'] == X['service'] and k != slug)
+    autres = ''.join(f'<li><a href="{href(k)}">{"Élagage" if X["service"] == "elagage-taille-arbres" else "Abattage"} à {esc(BY_SLUG[v["commune"]]["nom"])}</a></li>' for g in GRANDES_VILLES for k, v in VILLE_CONTENT.items() if v['commune'] == g and v['service'] == X['service'] and k != slug)
     p += f'<section class="section-sm"><div class="wrap"><span class="eyebrow">{esc(s["nav"])}</span><h2>{"Élagage" if X["service"] == "elagage-taille-arbres" else "Abattage"} dans les autres villes</h2><ul class="chips">{autres}<li><a href="{href(s["slug"])}">{esc(s["nav"])} : la méthode →</a></li></ul></div></section>\n'
     p += faq([(q['q'], q['a']) for q in X['faq']], h2=X.get('faq_h2', f'Questions fréquentes à {c["nom"]}'))
     cimg = X.get('cta_img', s['cta_img'])

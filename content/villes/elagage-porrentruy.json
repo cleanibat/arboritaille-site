@@ -66,5 +66,28 @@
  "cta_h2": "Un arbre à tailler à Porrentruy ?",
  "cta_lead": "Nous sommes à Courgenay, la commune voisine. Visite et devis gratuits.",
  "approach_img": "entretien_platanes_porrentruy",
- "approach_alt": "Entretien de platanes à Porrentruy par Arboritaille"
+ "approach_alt": "Entretien de platanes à Porrentruy par Arboritaille",
+ "prestations_lead": "Tilleuls à réduire, platanes à reprendre, arbres de jardin à contenir : chaque essence demande sa propre taille.",
+ "approche": {
+  "h2": "Suivre un arbre sur plusieurs saisons",
+  "lead": "La proximité de Courgenay permet de tailler Porrentruy autrement : moins à la fois, mais avec un vrai suivi.",
+  "items": [
+   [
+    "Lire les anciennes coupes",
+    "Un tilleul ou un platane de ville a déjà été taillé. Ses cicatrices indiquent ce qu'il supportera."
+   ],
+   [
+    "Fixer un objectif par passage",
+    "Un premier passage pour le bois mort et l'allègement, le suivant pour la réduction : l'arbre garde assez de feuillage pour réagir."
+   ],
+   [
+    "Grimper sans abîmer la cour",
+    "La corde évite de faire entrer un véhicule sur une pelouse ou des pavés. Une nacelle est prévue quand l'arbre l'exige."
+   ],
+   [
+    "Revenir observer la reprise",
+    "Les rejets de l'année montrent si la taille était bien dosée, et quand prévoir la suite."
+   ]
+  ]
+ }
 }

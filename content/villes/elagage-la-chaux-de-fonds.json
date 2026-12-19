@@ -64,5 +64,28 @@
   }
  ],
  "cta_h2": "Un arbre à tailler à La Chaux-de-Fonds ?",
- "cta_lead": "Particuliers et gérances : visite et devis gratuits, réponse sous 48 h ouvrées."
+ "cta_lead": "Particuliers et gérances : visite et devis gratuits, réponse sous 48 h ouvrées.",
+ "prestations_lead": "Dans les rues en damier, une taille peut dégager une façade, relever une couronne ou retirer des branches pliées par la neige.",
+ "approche": {
+  "h2": "Une taille en cour d'îlot, sans gêner l'immeuble",
+  "lead": "À La Chaux-de-Fonds, l'espace est compté et l'hiver s'invite tôt. L'organisation compte autant que la coupe.",
+  "items": [
+   [
+    "Repérer les façades et les passages",
+    "Fenêtres, chéneaux, porche, places de parc : la visite fixe les distances à dégager et le chemin de sortie des branches."
+   ],
+   [
+    "Réduire peu, sur des relais solides",
+    "Une plaie étroite se referme mieux pendant une belle saison courte. Nous évitons les grosses coupes sur les charpentières."
+   ],
+   [
+    "Caler la date sur la météo",
+    "Neige au sol, verglas ou gel marqué : nous décalons l'intervention plutôt que de tailler dans de mauvaises conditions."
+   ],
+   [
+    "Rendre la cour aux habitants",
+    "Les rameaux sont rassemblés, sortis par l'allée et évacués. Les accès sont rouverts à la fin du chantier."
+   ]
+  ]
+ }
 }

@@ -62,5 +62,28 @@
   }
  ],
  "cta_h2": "Un arbre à abattre à Neuchâtel ?",
- "cta_lead": "Visite et devis gratuits. Nous mesurons le tronc et vous indiquons la démarche."
+ "cta_lead": "Visite et devis gratuits. Nous mesurons le tronc et vous indiquons la démarche.",
+ "prestations_lead": "Arbre de jardin entre deux murs, tronc malade ou sujet trop proche d'une façade : la pente et la règle des 60 cm orientent la méthode.",
+ "approche": {
+  "h2": "De la mesure à la replantation : un abattage à Neuchâtel",
+  "lead": "L'autorisation se prépare avant la corde. Voici l'ordre dans lequel nous avançons.",
+  "items": [
+   [
+    "Constater l'état de l'arbre",
+    "Champignon, cavité, racines soulevées, fissure : ce que nous observons est noté et peut motiver la demande."
+   ],
+   [
+    "Attendre le feu vert",
+    "Pour un arbre au-dessus du seuil, aucune date n'est arrêtée avant la réponse de la Direction des travaux publics."
+   ],
+   [
+    "Démonter vers l'amont",
+    "Sur le coteau, les pièces sont ramenées du côté de la pente que nous maîtrisons, loin des terrasses du dessous."
+   ],
+   [
+    "Préparer la suite",
+    "Souche rognée, terrain remis à niveau, nouvel arbre choisi pour la place disponible : ces options figurent au devis."
+   ]
+  ]
+ }
 }
